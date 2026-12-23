@@ -42,8 +42,9 @@ PYTHON3 = python3
 WGET = wget
 
 DOWNLOADS = UnicodeData.txt DerivedCoreProperties.txt EastAsianWidth.txt HangulSyllableType.txt
+COLLATION_DOWNLOADS = ctt.txt
 LICENSE = unicode-license.txt
-GENERATED = i18n_ctype tr_TR UTF-8 translit_combining translit_compat translit_circle translit_cjk_compat translit_font translit_fraction
+GENERATED = iso14651_t1_common i18n_ctype tr_TR UTF-8 translit_combining translit_compat translit_circle translit_cjk_compat translit_font translit_fraction
 REPORTS = i18n_ctype-report UTF-8-report
 
 all: $(GENERATED)
@@ -60,6 +61,7 @@ install:
 	cp -p translit_cjk_compat ../locales/translit_cjk_compat
 	cp -p translit_font ../locales/translit_font
 	cp -p translit_fraction ../locales/translit_fraction
+	cp -p iso14651_t1_common ../locales/iso14651_t1_common
 
 clean: mostlyclean
 	-rm -rf __pycache__
@@ -67,6 +69,11 @@ mostlyclean:
 	-rm -f $(REPORTS) $(GENERATED)
 
 .PHONY: all check clean mostlyclean install
+
+iso14651_t1_common: ctt.txt UnicodeData.txt DerivedCoreProperties.txt
+iso14651_t1_common: gen_iso14651_t1_common.py unicode_utils.py
+	$(PYTHON3) gen_iso14651_t1_common.py \
+	ctt.txt UnicodeData.txt DerivedCoreProperties.txt
 
 i18n_ctype: UnicodeData.txt DerivedCoreProperties.txt
 i18n_ctype: ../locales/i18n_ctype # Preserve non-ctype information.
@@ -141,12 +148,15 @@ translit_fraction: gen_translit_fraction.py
 	-o $@ --unicode_version $(UNICODE_VERSION)
 
 .PHONY: downloads clean-downloads
-downloads: $(DOWNLOADS) $(LICENSE)
+downloads: $(DOWNLOADS) $(COLLATION_DOWNLOADS) $(LICENSE)
 clean-downloads:
-	-rm -f $(DOWNLOADS) $(LICENSE)
+	-rm -f $(DOWNLOADS) $(COLLATION_DOWNLOADS) $(LICENSE)
 
 $(DOWNLOADS):
 	$(WGET) http://www.unicode.org/Public/$(UNICODE_VERSION)/ucd/$@
+
+$(COLLATION_DOWNLOADS):
+	$(WGET) https://www.unicode.org/Public/$(UNICODE_VERSION)/uca/$@
 
 $(LICENSE):
 	$(WGET) https://www.unicode.org/license.txt --output-document=$@
