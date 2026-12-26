@@ -75,6 +75,7 @@ reorder-sections-end,   tok_reorder_sections_end,   0
 define,                 tok_define,                 0
 undef,                  tok_undef,                  0
 ifdef,                  tok_ifdef,                  0
+ifndef,                 tok_ifndef,                 0
 else,                   tok_else,                   0
 elifdef,                tok_elifdef,                0
 elifndef,               tok_elifndef,               0
