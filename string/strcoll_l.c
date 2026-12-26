@@ -155,13 +155,14 @@ get_next_seq (coll_seq *seq, int nrules, const unsigned char *rulesets,
 	      /* We pushed backward sequences.  If the stream ended with the
 		 backward sequence, then we process the last sequence we
 		 found.  Otherwise we process the sequence before the last
-		 one since the last one was a forward sequence.  */
+		 one since the last one was a forward sequence.  In both
+		 cases IDXCNT is the index after the last backward sequence,
+		 so BACKW must be decremented only once.  */
 	      seq->back_us = seq->us;
 	      seq->us = us;
 	      backw = idxcnt;
 	      if (idxmax > idxcnt)
 		{
-		  backw--;
 		  seq->save_idx = idx;
 		  idx = prev_idx;
 		}
