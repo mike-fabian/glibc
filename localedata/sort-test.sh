@@ -48,6 +48,7 @@ for l in $lang; do
     status=1
   fi
 
+  here=0
   ${test_program_prefix_before_env} \
    ${run_program_env} \
    LC_ALL=$l ${test_program_prefix_after_env} \
