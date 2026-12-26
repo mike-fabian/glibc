@@ -3947,6 +3947,10 @@ error while adding equivalent collating symbol"));
 		goto seen_eof;
 	      else if (nowtok == tok_end)
 		goto seen_end;
+	      /* skip_to has consumed the endif, so the conditional ends
+		 here.  Otherwise a following ifdef would be reported as
+		 a nested conditional.  */
+	      collate->else_action = else_none;
 	    }
 	  else
 	    {
