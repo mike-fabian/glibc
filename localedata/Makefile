@@ -256,6 +256,7 @@ tests = \
   tst-setlocale2 \
   tst-setlocale3 \
   tst-sscanf \
+  tst-strcoll-backward \
   tst-strfmon1 \
   tst-wctype \
   tst-xlocale1 \
@@ -420,6 +421,7 @@ $(objpfx)tst-iconv-emojis-trans.out: $(gen-locales)
 $(objpfx)tst-iconv-math-trans.out: $(gen-locales)
 # tst-locale-loadlocale: Needs an en_US-named locale for the test.
 $(objpfx)tst-locale-loadlocale.out: $(gen-locales)
+$(objpfx)tst-strcoll-backward.out: $(gen-locales)
 endif
 
 include ../Rules
